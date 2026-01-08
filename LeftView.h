@@ -72,7 +72,10 @@ protected:
     BOOL m_bCallingSetClipboardViewer;
     COleDropTarget m_drop;              // makes the list a drop target
 
-    BOOL ReadDataAndFillList ( COleDataObject* );
+    static ULONG s_locked;
+
+    BOOL DoReadDataAndFillList ( COleDataObject* );
+    BOOL LockedReadDataAndFillList(COleDataObject*);
 
     CComPtr<IDropTargetHelper> m_spDropHelper;
     bool m_bUseDnDHelper;

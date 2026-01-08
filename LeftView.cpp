@@ -27,6 +27,8 @@
 #define INITGUID
 #include "LeftView.h"
 
+ULONG CLeftView::s_locked = 0;
+
 // We need this declaration for CComPtr, which uses __uuidof()
 struct __declspec(uuid("{4657278B-411B-11d2-839A-00C04FD918D0}")) IDropTargetHelper;
 
@@ -156,7 +158,7 @@ COleDataObject xDataObj;
     if ( !xDataObj.AttachClipboard() )
         return;
 
-    ReadDataAndFillList ( &xDataObj );
+    LockedReadDataAndFillList( &xDataObj );
 }
 
 
@@ -304,7 +306,7 @@ BOOL CLeftView::OnDrop(COleDataObject* pDataObject, DROPEFFECT dropEffect, CPoin
         m_spDropHelper->Drop ( pdo, &point, dropEffect );
         }
 
-    return ReadDataAndFillList ( pDataObject );
+    return LockedReadDataAndFillList( pDataObject );
 }
 
 void CLeftView::OnDragLeave()
@@ -315,13 +317,24 @@ void CLeftView::OnDragLeave()
         }
 }
 
+BOOL CLeftView::LockedReadDataAndFillList(COleDataObject* pDO)
+{
+    BOOL result = FALSE;
+    if (InterlockedCompareExchange(&s_locked, 1, 0) == 0)
+    {
+        result = DoReadDataAndFillList(pDO);
+        InterlockedCompareExchange(&s_locked, 0, 1);
+    }
+
+    return result;
+}
 
 /////////////////////////////////////////////////////////////////////////////
 // CLeftView other functions
 
 // ReadDataAndFillList(): Reads the data from the passed-in COleDataObject
 // and fills in the list control with the available formats.
-BOOL CLeftView::ReadDataAndFillList ( COleDataObject* pDO )
+BOOL CLeftView::DoReadDataAndFillList ( COleDataObject* pDO )
 {
 CListCtrl&       list = GetListCtrl();
 CClipSpyDoc*     pDoc = GetDocument();
