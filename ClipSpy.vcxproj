@@ -218,6 +218,7 @@
     <Image Include="res\ClipSpyDoc.ico" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="README.md" />
     <None Include="res\ClipSpy.rc2" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
