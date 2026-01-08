@@ -359,7 +359,7 @@ int              nItem = 0;
     pDoc->Init ( uNumFormats );
     pDO->BeginEnumFormats();
 
-    while ( pDO->GetNextFormat ( &etc ))
+    while (((uNumFormats--) > 0) && pDO->GetNextFormat ( &etc ))
         {
         bool bReadData = false;
 

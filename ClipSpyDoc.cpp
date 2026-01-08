@@ -172,6 +172,10 @@ void CClipSpyDoc::Init ( const UINT uNumBlocks )
     m_uNextBlockIndex = 0;
 
     m_ppData = new LPBYTE [ uNumBlocks ];
+
+    // Initialize all pointers to NULL
+    for (UINT i = 0; i < uNumBlocks; i++)
+        m_ppData[i] = NULL;
 }
 
 // AddDataBlock(): Adds a chunk of data to the document.  hgData is an HGLOBAL
