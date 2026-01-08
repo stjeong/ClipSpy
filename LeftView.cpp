@@ -419,7 +419,7 @@ int              nItem = 0;
             // interface to it.
             STGMEDIUM stg;
 
-            if ( pDO->GetData ( etc.cfFormat, &stg ) )
+            if ( pDO->GetData ( etc.cfFormat, &stg ) && stg.hGlobal != nullptr )
                 {
                 switch ( stg.tymed )
                     {
